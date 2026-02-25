@@ -1,0 +1,94 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-the-seller-frontend-panel-with-the-following-pages-seller-registration-kyc-form-pending-approval-state-seller-dashboard-summary-cards-total-sales-commission-paid-pending-orders-current-balance-product-management-table-with-add-edit-delete-image-upload-size-chart-input-stock-levels-order-management-list-with-status-update-earnings-withdrawals-earnings-breakdown-submit-withdrawal-request-withdrawal-history",
+      "featureTitle": "Build the Seller frontend panel with the following pages: Seller Registration & KYC form (pending approval state), Seller Dashboard (summary cards: total sales, commission paid, pending orders, current balance), Product Management (table with add/edit/delete, image upload, size chart input, stock levels), Order Management (list with status update), Earnings & Withdrawals (earnings breakdown, submit withdrawal request, withdrawal history).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-admin-frontend-panel-with-the-following-pages-admin-dashboard-platform-wide-stats-total-orders-total-revenue-total-commission-earned-active-sellers-active-buyers-seller-management-list-with-approve-reject-block-actions-kyc-document-view-user-management-list-with-block-unblock-category-commission-management-crud-categories-set-commission-per-category-banner-management-upload-delete-promotional-banners-order-overview-all-orders-with-filter-by-status-seller-disputes-refunds-list-of-disputes-approve-reject-refund-withdrawal-approvals-list-of-pending-withdrawals-approve-reject",
+      "featureTitle": "Build the Admin frontend panel with the following pages: Admin Dashboard (platform-wide stats: total orders, total revenue, total commission earned, active sellers, active buyers), Seller Management (list with approve/reject/block actions, KYC document view), User Management (list with block/unblock), Category & Commission Management (CRUD categories, set commission % per category), Banner Management (upload/delete promotional banners), Order Overview (all orders with filter by status/seller), Disputes & Refunds (list of disputes, approve/reject refund), Withdrawal Approvals (list of pending withdrawals, approve/reject).",
+      "files": [
+        "frontend/src/components/admin/StripeSetup.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-login-logout-flow-in-the-frontend-after-login-detect-the-user-s-role-buyer-seller-admin-and-redirect-to-the-appropriate-panel-show-a-role-selection-screen-for-new-users-register-as-buyer-or-register-as-seller-gate-all-panel-pages-behind-authentication",
+      "featureTitle": "Implement Internet Identity login/logout flow in the frontend. After login, detect the user's role (buyer, seller, admin) and redirect to the appropriate panel. Show a role-selection screen for new users (register as buyer or register as seller). Gate all panel pages behind authentication.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-blue-white-modern-ui-theme-throughout-the-app-inspired-by-flipkart-use-a-deep-blue-primary-color-with-white-backgrounds-clean-card-layouts-smooth-hover-transition-animations-clear-typography-hierarchy-and-mobile-responsive-grid-layouts-include-a-persistent-top-navigation-bar-with-search-cart-icon-wishlist-icon-and-user-menu",
+      "featureTitle": "Apply a blue & white modern UI theme throughout the app, inspired by Flipkart. Use a deep blue primary color with white backgrounds, clean card layouts, smooth hover/transition animations, clear typography hierarchy, and mobile-responsive grid layouts. Include a persistent top navigation bar with search, cart icon, wishlist icon, and user menu.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

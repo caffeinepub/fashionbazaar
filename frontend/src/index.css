@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* FashionBazaar Blue & White Theme */
+    --background: 0.99 0 0;
+    --foreground: 0.15 0.01 260;
+
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.01 260;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.01 260;
+
+    /* Deep Flipkart-inspired blue */
+    --primary: 0.48 0.19 264;
+    --primary-foreground: 1 0 0;
+
+    --secondary: 0.96 0.005 240;
+    --secondary-foreground: 0.25 0.02 260;
+
+    --muted: 0.96 0.005 240;
+    --muted-foreground: 0.52 0.02 260;
+
+    /* Yellow accent for highlights/badges */
+    --accent: 0.88 0.16 85;
+    --accent-foreground: 0.15 0.01 260;
+
+    --destructive: 0.58 0.22 27;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.9 0.01 240;
+    --input: 0.9 0.01 240;
+    --ring: 0.48 0.19 264;
+
+    --success: 0.62 0.17 145;
+    --success-foreground: 1 0 0;
+
+    --warning: 0.78 0.18 75;
+    --warning-foreground: 0.15 0.01 260;
+
+    --chart-1: 0.48 0.19 264;
+    --chart-2: 0.62 0.17 145;
+    --chart-3: 0.78 0.18 75;
+    --chart-4: 0.58 0.22 27;
+    --chart-5: 0.55 0.2 300;
+
+    --sidebar: 0.15 0.05 264;
+    --sidebar-foreground: 0.95 0.01 240;
+    --sidebar-primary: 0.65 0.18 264;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.22 0.06 264;
+    --sidebar-accent-foreground: 0.95 0.01 240;
+    --sidebar-border: 0.25 0.05 264;
+    --sidebar-ring: 0.48 0.19 264;
+  }
+
+  .dark {
+    --background: 0.12 0.02 260;
+    --foreground: 0.95 0.01 240;
+    --card: 0.17 0.03 260;
+    --card-foreground: 0.95 0.01 240;
+    --popover: 0.17 0.03 260;
+    --popover-foreground: 0.95 0.01 240;
+    --primary: 0.58 0.2 264;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.22 0.04 260;
+    --secondary-foreground: 0.95 0.01 240;
+    --muted: 0.22 0.04 260;
+    --muted-foreground: 0.65 0.02 260;
+    --accent: 0.85 0.16 85;
+    --accent-foreground: 0.15 0.01 260;
+    --destructive: 0.65 0.22 27;
+    --destructive-foreground: 1 0 0;
+    --border: 0.25 0.04 260;
+    --input: 0.25 0.04 260;
+    --ring: 0.58 0.2 264;
+    --sidebar: 0.1 0.03 264;
+    --sidebar-foreground: 0.95 0.01 240;
+    --sidebar-primary: 0.58 0.2 264;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.18 0.04 264;
+    --sidebar-accent-foreground: 0.95 0.01 240;
+    --sidebar-border: 0.22 0.04 264;
+    --sidebar-ring: 0.58 0.2 264;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .product-card {
+    @apply bg-card rounded-lg border border-border shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 overflow-hidden;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium transition-colors hover:text-primary;
+  }
+
+  .status-badge-pending {
+    @apply bg-yellow-100 text-yellow-800 border-yellow-200;
+  }
+
+  .status-badge-confirmed {
+    @apply bg-blue-100 text-blue-800 border-blue-200;
+  }
+
+  .status-badge-shipped {
+    @apply bg-purple-100 text-purple-800 border-purple-200;
+  }
+
+  .status-badge-delivered {
+    @apply bg-green-100 text-green-800 border-green-200;
+  }
+
+  .status-badge-returned {
+    @apply bg-gray-100 text-gray-800 border-gray-200;
+  }
+
+  .status-badge-cancelled {
+    @apply bg-red-100 text-red-800 border-red-200;
+  }
+
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors;
+  }
+
+  .sidebar-nav-item-active {
+    @apply bg-sidebar-accent text-sidebar-primary-foreground;
+  }
+
+  /* Avoid opacity modifiers on CSS-variable-based colors inside @apply (not supported in Tailwind v3).
+     Use plain CSS with oklch() and an alpha channel instead. */
+  .sidebar-nav-item-inactive {
+    @apply text-sidebar-foreground hover:text-sidebar-foreground;
+    color: oklch(var(--sidebar-foreground) / 0.7);
+  }
+
+  .sidebar-nav-item-inactive:hover {
+    background-color: oklch(var(--sidebar-accent) / 0.5);
+    color: oklch(var(--sidebar-foreground));
+  }
+}

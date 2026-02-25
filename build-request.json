@@ -1,0 +1,228 @@
+{
+  "kind": "build_request",
+  "title": "Multi-Vendor Fashion Marketplace (Flipkart-Inspired)",
+  "projectName": "FashionBazaar",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a Motoko backend actor with full data models and logic for: users (with roles: buyer, seller, admin), products (with category, sizes, images, price, stock, seller reference, featured flag), orders (with line items, status, commission tracking), cart, wishlist, reviews/ratings, seller KYC submissions, seller withdrawal requests, categories, banners, and dispute/refund records. Store all data in stable variables for persistence.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All data types are defined and stored in stable variables",
+        "CRUD operations exist for products, orders, users, categories, banners",
+        "Commission amounts are calculated per-order based on per-category commission rates",
+        "Order status transitions (pending → confirmed → shipped → delivered → returned) are enforced"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend functions for Internet Identity-based authentication and role management: register as buyer or seller (with KYC fields for sellers), retrieve current user profile, and update roles. Admin role is assigned by principal ID configuration.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A caller can register as a buyer with name and contact info",
+        "A caller can register as a seller with KYC fields (business name, ID document info, address)",
+        "Admin principal is pre-configured and recognized",
+        "getUserProfile returns role, status, and profile data for the caller"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement backend functions for seller operations: addProduct, editProduct, deleteProduct (own products only), updateInventory, listSellerOrders, markOrderShipped, getSellerEarnings (total sales minus commission), submitWithdrawalRequest, listWithdrawalRequests.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Sellers can only modify their own products",
+        "Earnings are computed as revenue minus platform commission",
+        "Withdrawal requests are stored with status (pending/approved/rejected)",
+        "Seller can view their own orders and update shipment status"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement backend functions for admin operations: approveSeller, rejectSeller, blockUser, blockSeller, setCategoryCommission (per category, 10–20%), manageCategories (add/edit/delete), manageBanners (add/edit/delete), getAllOrders, approveWithdrawal, rejectWithdrawal, handleDispute, approveRefund.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only the admin principal can call admin functions",
+        "Commission rates are stored per category and used in order calculation",
+        "Blocked users/sellers cannot transact",
+        "Dispute records are linked to specific orders"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement backend functions for buyer operations: searchProducts (with filters: category, price range, rating, brand), getProductDetails, addToCart, removeFromCart, getCart, addToWishlist, removeFromWishlist, getWishlist, placeOrder (creates order record with Stripe payment intent reference), cancelOrder, requestReturn (within 7 days of delivery), submitReview (rating + text, after delivery).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search supports filtering by category, min/max price, minimum rating, and brand",
+        "Cart is persisted per user principal",
+        "Return requests are only accepted within 7 days of delivery date",
+        "Reviews are linked to verified purchases",
+        "Order history is retrievable per user"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build the User (Buyer) frontend panel with the following pages: Home (featured products, category banners, promotional banners), Category Browse (grid of products with sidebar filters for price, rating, brand, size), Product Detail (image gallery, description, size selector, seller info, add to cart/wishlist, reviews & ratings section), Cart, Checkout (with Stripe integration), Order History, Order Tracking detail page, Wishlist, and Return Request flow.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page displays banner carousel and featured products",
+        "Category filter sidebar allows multi-select with live results",
+        "Size selection is required before adding to cart",
+        "Stripe checkout is integrated for payment",
+        "Order tracking shows current status with a visual step indicator",
+        "Return request button appears for delivered orders within 7 days",
+        "Wishlist is persisted and accessible from nav"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build the Seller frontend panel with the following pages: Seller Registration & KYC form (pending approval state), Seller Dashboard (summary cards: total sales, commission paid, pending orders, current balance), Product Management (table with add/edit/delete, image upload, size chart input, stock levels), Order Management (list with status update), Earnings & Withdrawals (earnings breakdown, submit withdrawal request, withdrawal history).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Sellers see a 'Pending Approval' state after KYC submission",
+        "Product form includes fields for images, category, sizes, price, stock, and size chart",
+        "Dashboard shows real-time earnings minus commission",
+        "Sellers can mark orders as shipped",
+        "Withdrawal request form shows available balance and requested amount"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build the Admin frontend panel with the following pages: Admin Dashboard (platform-wide stats: total orders, total revenue, total commission earned, active sellers, active buyers), Seller Management (list with approve/reject/block actions, KYC document view), User Management (list with block/unblock), Category & Commission Management (CRUD categories, set commission % per category), Banner Management (upload/delete promotional banners), Order Overview (all orders with filter by status/seller), Disputes & Refunds (list of disputes, approve/reject refund), Withdrawal Approvals (list of pending withdrawals, approve/reject).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin dashboard shows key platform metrics",
+        "Seller approval/rejection updates seller status immediately",
+        "Commission rates per category are editable and saved to backend",
+        "Banners are manageable and reflected on the home page",
+        "Disputes show linked order details and a resolution action"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement Internet Identity login/logout flow in the frontend. After login, detect the user's role (buyer, seller, admin) and redirect to the appropriate panel. Show a role-selection screen for new users (register as buyer or register as seller). Gate all panel pages behind authentication.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users see a landing/login page",
+        "New users can choose to register as buyer or seller",
+        "Admin principal is redirected to admin panel",
+        "Approved sellers are redirected to seller panel",
+        "Buyers are redirected to the buyer home page"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Apply a blue & white modern UI theme throughout the app, inspired by Flipkart. Use a deep blue primary color with white backgrounds, clean card layouts, smooth hover/transition animations, clear typography hierarchy, and mobile-responsive grid layouts. Include a persistent top navigation bar with search, cart icon, wishlist icon, and user menu.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-6"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Primary color is a deep blue (#2874F0 or similar Flipkart-inspired tone)",
+        "All pages are mobile-responsive",
+        "Navigation bar is fixed/sticky and includes search, cart, wishlist, and account links",
+        "Cards have subtle shadows and hover animations",
+        "Typography uses a clear hierarchy (headings, subheadings, body, labels)"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Render the generated marketplace hero banner and category images as static assets in the frontend from frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page banner carousel uses the generated banner images",
+        "Category tiles use the generated category images"
+      ]
+    }
+  ],
+  "constraints": [
+    "Authentication must use Internet Identity only — no email/password or mobile OTP",
+    "Payments must use Stripe only — no Razorpay, UPI, or COD",
+    "Backend must be a single Motoko actor in backend/main.mo",
+    "App is a web app only — no native mobile (Flutter/React Native) code",
+    "Do not modify files under frontend/src/hooks/ or frontend/src/components/ui"
+  ],
+  "nonGoals": [
+    "Native Android or iOS app",
+    "Razorpay, UPI, or cash-on-delivery payment methods",
+    "Mobile OTP or email/password authentication",
+    "Node.js, MongoDB, or any external backend/database",
+    "Real-time chat between buyers and sellers",
+    "SMS or email notification services",
+    "Seller subscription plan billing (can be tracked as a status flag but no automated billing)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Wide hero banner for a fashion marketplace homepage — vibrant lifestyle fashion photography style with blue gradient overlay, models in stylish outfits, bold text area on left (hero-banner.dim_1400x500.png)",
+      "Category tile illustration for Women's Fashion — elegant feminine fashion flat-lay with dresses and accessories on white background (category-women.dim_400x300.png)",
+      "Category tile illustration for Men's Fashion — clean masculine fashion items including shirts and trousers on white background (category-men.dim_400x300.png)",
+      "Category tile illustration for Kids Wear — colorful playful children's clothing items on white background (category-kids.dim_400x300.png)",
+      "Category tile illustration for Footwear — stylish shoe collection arranged on white background (category-footwear.dim_400x300.png)",
+      "Category tile illustration for Bags & Accessories — handbags, belts, and accessories arranged on white background (category-accessories.dim_400x300.png)",
+      "FashionBazaar logo mark — modern minimal wordmark with a stylized shopping bag icon in deep blue and white (logo.dim_300x80.png)"
+    ],
+    "edits": []
+  }
+}

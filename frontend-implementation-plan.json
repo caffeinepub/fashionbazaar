@@ -1,0 +1,403 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "FashionBazaar Multi-Vendor Fashion Marketplace - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Build the User (Buyer) frontend panel with Home, Category Browse, Product Detail, Cart, Checkout, Order History, Order Tracking, Wishlist, and Return Request pages",
+      "acceptanceCriteria": [
+        "Home page displays banner carousel and featured products",
+        "Category filter sidebar allows multi-select with live results",
+        "Size selection is required before adding to cart",
+        "Stripe checkout is integrated for payment",
+        "Order tracking shows current status with a visual step indicator",
+        "Return request button appears for delivered orders within 7 days",
+        "Wishlist is persisted and accessible from nav"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/buyer/Home.tsx",
+          "operation": "create",
+          "description": "Create buyer home page with banner carousel using generated hero banner image from frontend/public/assets/generated/hero-banner.dim_1400x500.png, featured products grid, and category tiles using generated category images (category-women.dim_400x300.png, category-men.dim_400x300.png, category-kids.dim_400x300.png, category-footwear.dim_400x300.png, category-accessories.dim_400x300.png). Use the blob-storage component's ExternalBlob.getDirectURL() method to render banner and category images. Fetch featured products using searchProducts backend capability with featured flag filter. Display products in a responsive grid with cards showing product images, name, price, and quick-add-to-cart action."
+        },
+        {
+          "path": "frontend/src/pages/buyer/CategoryBrowse.tsx",
+          "operation": "create",
+          "description": "Create category browse page with sidebar filters (price range sliders, rating selector, brand checkboxes, size multi-select) and product grid. Use searchProducts backend capability with category, minPrice, maxPrice filters. Implement live filtering with debounced search. Display products in responsive grid with hover animations. Include sort dropdown (price low-high, high-low, rating, newest). Use ExternalBlob.getDirectURL() to render product images."
+        },
+        {
+          "path": "frontend/src/pages/buyer/ProductDetail.tsx",
+          "operation": "create",
+          "description": "Create product detail page with image gallery carousel, product description, size selector dropdown (required before add to cart), stock indicator, seller information card, add-to-cart and add-to-wishlist buttons. Use getProductDetails backend capability. Display reviews section with rating breakdown and review list using blob-storage component for any user-uploaded review images. Include size chart modal. Validate size selection before allowing cart addition. Use ExternalBlob.getDirectURL() for product images."
+        },
+        {
+          "path": "frontend/src/pages/buyer/Cart.tsx",
+          "operation": "create",
+          "description": "Create cart page with item list showing product thumbnails, names, sizes, quantities, prices. Use getCart backend capability. Include quantity adjustment controls (+/- buttons) and remove item action using removeFromCart. Display subtotal, estimated tax, and total. Include 'Proceed to Checkout' button that navigates to checkout page. Show empty cart state with link to home/category pages. Use ExternalBlob.getDirectURL() for product thumbnails."
+        },
+        {
+          "path": "frontend/src/pages/buyer/Checkout.tsx",
+          "operation": "create",
+          "description": "Create checkout page with order summary, shipping address form, and payment integration. Use the stripe component's useCreateCheckoutSession hook to initiate Stripe payment. Display cart items summary with thumbnails and prices. Include shipping address fields. On checkout button click, call createCheckoutSession with ShoppingItem[] array and redirect to Stripe using window.location.href = session.url (never use router navigation for Stripe URL). Validate session.url exists before redirect. Use ExternalBlob.getDirectURL() for product thumbnails. Verify the stripe component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/buyer/OrderHistory.tsx",
+          "operation": "create",
+          "description": "Create order history page displaying user's past orders with order ID, date, total, status badge, and view details link. Use getAllOrders backend capability filtered by buyer principal. Display orders in a table or card list with status color coding (pending=yellow, confirmed=blue, shipped=purple, delivered=green, returned=gray). Include search/filter by status and date range. Link each order to OrderTracking detail page."
+        },
+        {
+          "path": "frontend/src/pages/buyer/OrderTracking.tsx",
+          "operation": "create",
+          "description": "Create order tracking detail page showing order items with product thumbnails, shipping address, order status timeline with visual step indicator (pending → confirmed → shipped → delivered → returned). Use getProductDetails for each product in order. Display delivery date if delivered. Show 'Request Return' button only for delivered orders within 7 days of delivery date, which navigates to return request flow. Use ExternalBlob.getDirectURL() for product thumbnails."
+        },
+        {
+          "path": "frontend/src/pages/buyer/Wishlist.tsx",
+          "operation": "create",
+          "description": "Create wishlist page displaying saved products in a grid with product images, names, prices, and quick actions (add to cart, remove from wishlist). Use getWishlist backend capability. Include empty wishlist state with link to browse categories. Show stock availability for each item. Use removeFromWishlist for removal action. Use ExternalBlob.getDirectURL() for product images."
+        },
+        {
+          "path": "frontend/src/pages/buyer/ReturnRequest.tsx",
+          "operation": "create",
+          "description": "Create return request flow page with order summary, return reason dropdown (defective, wrong item, size issue, changed mind), description textarea, and photo upload option using the blob-storage component's ExternalBlob.fromBytes(). Display order items with checkboxes to select items for return. Use requestReturn backend capability. Show confirmation message after submission. Include validation that return is within 7-day window. Use ExternalBlob.getDirectURL() for order item thumbnails. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useBuyerData.ts",
+          "operation": "create",
+          "description": "Create custom hooks for buyer data fetching using React Query: useGetFeaturedProducts (wraps searchProducts with featured filter), useGetCart (wraps getCart), useGetWishlist (wraps getWishlist), useGetProductDetails (wraps getProductDetails with productId param), useSearchProducts (wraps searchProducts with filters), useGetOrderHistory (wraps getAllOrders filtered by buyer). Include proper loading, error, and cache invalidation states. Use useActor hook to access backend actor."
+        },
+        {
+          "path": "frontend/src/hooks/useBuyerActions.ts",
+          "operation": "create",
+          "description": "Create custom hooks for buyer mutations using React Query: useAddToCart (wraps addToCart, invalidates cart query), useRemoveFromCart (wraps removeFromCart, invalidates cart), useAddToWishlist (wraps addToWishlist, invalidates wishlist), useRemoveFromWishlist (wraps removeFromWishlist, invalidates wishlist), usePlaceOrder (wraps placeOrder), useRequestReturn (wraps requestReturn, invalidates order history), useSubmitReview (wraps submitReview). Include success/error toast notifications and optimistic updates where appropriate."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build the Seller frontend panel with Registration & KYC form, Dashboard, Product Management, Order Management, and Earnings & Withdrawals pages",
+      "acceptanceCriteria": [
+        "Sellers see a 'Pending Approval' state after KYC submission",
+        "Product form includes fields for images, category, sizes, price, stock, and size chart",
+        "Dashboard shows real-time earnings minus commission",
+        "Sellers can mark orders as shipped",
+        "Withdrawal request form shows available balance and requested amount"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/seller/SellerRegistration.tsx",
+          "operation": "create",
+          "description": "Create seller registration and KYC form with fields: business name, contact email, business address, ID document type dropdown, ID document number, business registration certificate upload using the blob-storage component's ExternalBlob.fromBytes() with upload progress tracking via withUploadProgress(). Use registerAsSeller backend capability to submit. After submission, show pending approval state with message and wait screen. Include form validation for required fields. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/seller/SellerDashboard.tsx",
+          "operation": "create",
+          "description": "Create seller dashboard with summary cards displaying: total sales (sum of order totals from listSellerOrders), commission paid (calculated from order commissions), pending orders count, current balance (sales minus commission minus withdrawn amounts). Use listSellerOrders and listWithdrawalRequests backend capabilities. Display recent orders table with order ID, date, total, status. Include quick action buttons to navigate to product management and withdrawal request. Use charts/graphs for sales trends if possible."
+        },
+        {
+          "path": "frontend/src/pages/seller/ProductManagement.tsx",
+          "operation": "create",
+          "description": "Create product management page with data table listing seller's products (name, category, price, stock, status, actions). Include 'Add Product' button opening modal/form with fields: product name, description, category dropdown, price input, stock input, sizes multi-select (XS, S, M, L, XL, XXL), size chart text/table input, multiple image upload using blob-storage component's ExternalBlob.fromBytes() with upload progress. Use addProduct, editProduct, deleteProduct, updateInventory backend capabilities. Include edit/delete actions per row. Show product images as thumbnails using ExternalBlob.getDirectURL(). Include search/filter by category and stock status. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/seller/OrderManagement.tsx",
+          "operation": "create",
+          "description": "Create seller order management page listing orders with order ID, buyer (masked for privacy), date, total, status, and action column. Use listSellerOrders backend capability. Include 'Mark as Shipped' button for confirmed orders using markOrderShipped. Display order items in expandable row with product thumbnails. Include filter by status dropdown and date range picker. Show status badges with color coding. Use ExternalBlob.getDirectURL() for product thumbnails."
+        },
+        {
+          "path": "frontend/src/pages/seller/EarningsWithdrawals.tsx",
+          "operation": "create",
+          "description": "Create earnings and withdrawals page with earnings breakdown section showing total sales, total commission paid, available balance (sales minus commission minus pending/approved withdrawals). Display withdrawal request form with available balance display and amount input field. Use submitWithdrawalRequest backend capability. Below form, show withdrawal history table with date, amount, status (pending/approved/rejected), and notes. Use listWithdrawalRequests backend capability. Include validation that withdrawal amount does not exceed available balance. Display pending approval message after submission."
+        },
+        {
+          "path": "frontend/src/hooks/useSellerData.ts",
+          "operation": "create",
+          "description": "Create custom hooks for seller data fetching using React Query: useListSellerOrders (wraps listSellerOrders), useListWithdrawalRequests (wraps listWithdrawalRequests), useGetSellerProducts (wraps searchProducts filtered by seller principal). Include proper loading, error, and cache states. Calculate earnings metrics from order and withdrawal data. Use useActor and useInternetIdentity hooks."
+        },
+        {
+          "path": "frontend/src/hooks/useSellerActions.ts",
+          "operation": "create",
+          "description": "Create custom hooks for seller mutations using React Query: useRegisterAsSeller (wraps registerAsSeller), useAddProduct (wraps addProduct, invalidates product list), useEditProduct (wraps editProduct, invalidates product list and detail), useDeleteProduct (wraps deleteProduct, invalidates product list), useUpdateInventory (wraps updateInventory, invalidates product detail), useMarkOrderShipped (wraps markOrderShipped, invalidates order list), useSubmitWithdrawalRequest (wraps submitWithdrawalRequest, invalidates withdrawal list). Include success/error notifications and optimistic updates."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build the Admin frontend panel with Dashboard, Seller Management, User Management, Category & Commission Management, Banner Management, Order Overview, Disputes & Refunds, and Withdrawal Approvals pages",
+      "acceptanceCriteria": [
+        "Admin dashboard shows key platform metrics",
+        "Seller approval/rejection updates seller status immediately",
+        "Commission rates per category are editable and saved to backend",
+        "Banners are manageable and reflected on the home page",
+        "Disputes show linked order details and a resolution action"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard with platform-wide statistics cards: total orders count (from getAllOrders), total revenue sum, total commission earned (sum of commissions from orders), active sellers count, active buyers count. Use getAllOrders, searchProducts (to count products), and user profile queries to calculate metrics. Display recent activity feed with latest orders and seller registrations. Include charts for revenue trends and category distribution. Show top-selling products grid with thumbnails using ExternalBlob.getDirectURL()."
+        },
+        {
+          "path": "frontend/src/pages/admin/SellerManagement.tsx",
+          "operation": "create",
+          "description": "Create seller management page with data table listing all sellers with columns: seller name, business name, registration date, status (pending/approved/rejected/blocked), KYC document links, and actions. Use backend capabilities to fetch seller profiles. Include 'View KYC' modal showing uploaded documents using blob-storage component's ExternalBlob.getDirectURL(). Provide approve/reject/block action buttons using approveSeller, rejectSeller, blockUser backend capabilities. Include filter by status dropdown and search by name. Show pending approvals at top with highlighted background. Invalidate queries on status updates. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/UserManagement.tsx",
+          "operation": "create",
+          "description": "Create user management page with data table listing all users (buyers and sellers) with columns: name, email, role, registration date, status (active/blocked), order count, and actions. Use getUserProfile backend capability for user data. Include block/unblock toggle using blockUser. Include search by name/email and filter by role. Show user activity summary on row expansion (recent orders, reviews submitted). Include pagination for large user lists."
+        },
+        {
+          "path": "frontend/src/pages/admin/CategoryCommission.tsx",
+          "operation": "create",
+          "description": "Create category and commission management page with two sections: Category CRUD table (name, description, product count, actions) and Commission Rate settings. For categories, include add/edit/delete forms. For commission rates, display editable table with category name and commission percentage input (10-20% range validation). Include backend capability calls to manage categories and set commission rates. Show warning before deleting categories with existing products. Display current commission earnings per category in a summary card."
+        },
+        {
+          "path": "frontend/src/pages/admin/BannerManagement.tsx",
+          "operation": "create",
+          "description": "Create banner management page with banner list displaying preview thumbnails, link URLs, active status, and actions. Use getBanners and manageBanners backend capabilities. Include 'Add Banner' form with image upload using blob-storage component's ExternalBlob.fromBytes() with upload progress, link URL input, and active toggle. Display banner preview using ExternalBlob.getDirectURL(). Include edit/delete actions using deleteBanner. Show banners in order with drag-to-reorder functionality if possible. Note: Changes reflect immediately on buyer home page. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/OrderOverview.tsx",
+          "operation": "create",
+          "description": "Create order overview page listing all platform orders with columns: order ID, buyer name, seller name, date, total, commission amount, status, and actions. Use getAllOrders backend capability. Include filter dropdowns by status and seller. Display order items in expandable row with product thumbnails using ExternalBlob.getDirectURL(). Include date range picker for filtering. Show summary totals at top: total orders, total revenue, total commission. Export to CSV button for reporting."
+        },
+        {
+          "path": "frontend/src/pages/admin/DisputesRefunds.tsx",
+          "operation": "create",
+          "description": "Create disputes and refunds management page with table listing disputes showing order ID, buyer name, seller name, dispute reason, date opened, status, and actions. Use backend capability to fetch disputes. Display linked order details in expandable row with product info and order timeline. Include 'Resolve Dispute' action with resolution options: approve refund (calls approveRefund), reject refund, contact seller, contact buyer. Use handleDispute and approveRefund backend capabilities. Show refund amount calculation. Include filter by status (open/resolved) and search by order ID."
+        },
+        {
+          "path": "frontend/src/pages/admin/WithdrawalApprovals.tsx",
+          "operation": "create",
+          "description": "Create withdrawal approvals page with table listing pending and historical withdrawal requests showing seller name, amount, request date, status, seller balance, and actions. Use listWithdrawalRequests backend capability (note: may need admin-accessible version). Display seller earnings breakdown in expandable row. Include approve/reject buttons using approveWithdrawal and rejectWithdrawal backend capabilities. Show confirmation modal before approval with seller details and amount. Include filter by status (pending/approved/rejected) and date range. Display total pending withdrawal amount at top."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminData.ts",
+          "operation": "create",
+          "description": "Create custom hooks for admin data fetching using React Query: useGetAllOrders (wraps getAllOrders), useGetAllUsers (fetches user profiles), useGetAllSellers (filters seller profiles), useGetBanners (wraps getBanners), useGetWithdrawalRequests (wraps listWithdrawalRequests for admin view), useGetPlatformMetrics (calculates dashboard stats from orders and users). Include proper loading and error states. Use useActor hook."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminActions.ts",
+          "operation": "create",
+          "description": "Create custom hooks for admin mutations using React Query: useApproveSeller (wraps approveSeller, invalidates seller list), useRejectSeller (wraps rejectSeller, invalidates seller list), useBlockUser (wraps blockUser, invalidates user list), useManageBanners (wraps manageBanners, invalidates banner list), useDeleteBanner (wraps deleteBanner, invalidates banner list), useHandleDispute (wraps handleDispute, invalidates dispute list), useApproveRefund (wraps approveRefund, invalidates orders and disputes), useApproveWithdrawal (wraps approveWithdrawal, invalidates withdrawal list), useRejectWithdrawal (wraps rejectWithdrawal, invalidates withdrawal list). Include success/error notifications."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement Internet Identity login/logout flow, role detection, role-based redirection, and authentication gates for all panel pages",
+      "acceptanceCriteria": [
+        "Unauthenticated users see a landing/login page",
+        "New users can choose to register as buyer or seller",
+        "Admin principal is redirected to admin panel",
+        "Approved sellers are redirected to seller panel",
+        "Buyers are redirected to the buyer home page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/auth/Landing.tsx",
+          "operation": "create",
+          "description": "Create landing page for unauthenticated users with FashionBazaar branding, hero section using generated logo from frontend/public/assets/generated/logo.dim_300x80.png, value proposition text, and prominent 'Login with Internet Identity' button. Use the authorization component's Internet Identity integration via useInternetIdentity hook. On login, redirect to RoleSelection or appropriate panel based on existing user profile. Include features overview section and category preview with generated category images. Use ExternalBlob.getDirectURL() for logo and category images. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/auth/RoleSelection.tsx",
+          "operation": "create",
+          "description": "Create role selection page for new users (no existing profile) with two prominent cards: 'Register as Buyer' and 'Register as Seller'. Each card includes icon, description, and select button. On buyer selection, show name and email input form and call saveCallerUserProfile with role='buyer'. On seller selection, navigate to SellerRegistration page. Use the authorization component's getCallerUserProfile and saveCallerUserProfile backend capabilities. Display loading state while checking profile. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthGuard.tsx",
+          "operation": "create",
+          "description": "Create AuthGuard component that wraps protected routes and checks authentication status using the authorization component's useInternetIdentity hook. If not authenticated, redirect to Landing page. If authenticated but no profile, redirect to RoleSelection. Include loading state while checking authentication. Use getCallerUserProfile to check profile existence. Prevent modal flash by properly handling loading states as shown in authorization component usage. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/RoleGuard.tsx",
+          "operation": "create",
+          "description": "Create RoleGuard component that checks user role and redirects to appropriate panel. Accept allowedRoles prop array. Use getCallerUserProfile to fetch role. If user role not in allowedRoles, show AccessDeniedScreen or redirect to appropriate panel (admin→admin panel, seller→seller panel, buyer→buyer home). Include loading state. Use this guard to wrap buyer, seller, and admin route groups."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetup.tsx",
+          "operation": "create",
+          "description": "Create ProfileSetup modal component that appears for authenticated users without a profile (when getCallerUserProfile returns null). Show name and email input form. Use saveCallerUserProfile backend capability to save profile with role='buyer' by default. Include form validation. Use the authorization component's profile setup pattern with proper loading state handling to prevent modal flash. Close modal and refresh profile query after successful save. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useRoleRedirect.ts",
+          "operation": "create",
+          "description": "Create custom hook that detects user role and returns appropriate redirect path. Use getCallerUserRole or getCallerUserProfile backend capability. Return '/admin/dashboard' for admin, '/seller/dashboard' for approved seller, '/seller/registration' for pending seller, '/buyer/home' for buyer, '/auth/role-selection' for authenticated user without profile. Include loading state. Use this hook in App routing logic after login."
+        },
+        {
+          "path": "frontend/src/components/layout/BuyerLayout.tsx",
+          "operation": "create",
+          "description": "Create buyer panel layout component with persistent top navigation bar (logo, search bar, cart icon with count badge, wishlist icon with count badge, user menu with profile and logout). Include RoleGuard with allowedRoles=['buyer']. Use useGetCart and useGetWishlist hooks to display counts. Include mobile-responsive hamburger menu. Render children in main content area. Use generated logo image from frontend/public/assets/generated/logo.dim_300x80.png via ExternalBlob.getDirectURL(). Include footer with links."
+        },
+        {
+          "path": "frontend/src/components/layout/SellerLayout.tsx",
+          "operation": "create",
+          "description": "Create seller panel layout component with top navigation (logo, seller name, notifications icon, user menu with logout) and sidebar navigation (Dashboard, Products, Orders, Earnings). Include RoleGuard with allowedRoles=['seller']. Highlight active route in sidebar. Use mobile-responsive drawer for sidebar. Render children in main content area. Use generated logo image from frontend/public/assets/generated/logo.dim_300x80.png via ExternalBlob.getDirectURL(). Show pending approval banner if seller status is pending."
+        },
+        {
+          "path": "frontend/src/components/layout/AdminLayout.tsx",
+          "operation": "create",
+          "description": "Create admin panel layout component with top navigation (logo, admin badge, notifications, user menu with logout) and sidebar navigation (Dashboard, Sellers, Users, Categories, Banners, Orders, Disputes, Withdrawals). Include RoleGuard with allowedRoles=['admin']. Highlight active route in sidebar. Use mobile-responsive drawer for sidebar. Render children in main content area. Use generated logo image from frontend/public/assets/generated/logo.dim_300x80.png via ExternalBlob.getDirectURL(). Show platform health indicator in header."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Apply a blue & white modern UI theme throughout the app, inspired by Flipkart, with responsive layouts and persistent navigation",
+      "acceptanceCriteria": [
+        "Primary color is a deep blue (#2874F0 or similar Flipkart-inspired tone)",
+        "All pages are mobile-responsive",
+        "Navigation bar is fixed/sticky and includes search, cart, wishlist, and account links",
+        "Cards have subtle shadows and hover animations",
+        "Typography uses a clear hierarchy (headings, subheadings, body, labels)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to define Flipkart-inspired blue and white theme. Set primary color to #2874F0 (deep blue), secondary to #F0F0F0 (light gray), background to white, text to dark gray. Define CSS custom properties for theme colors. Add global styles for card shadows (0 2px 4px rgba(0,0,0,0.1)), hover transitions (transform: translateY(-2px), shadow increase), and smooth animations. Ensure all typography follows clear hierarchy with defined font sizes and weights for h1-h6, body, and labels."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom Flipkart-inspired colors: primary (blue-600: #2874F0), secondary (gray-100: #F0F0F0), accent (yellow-400 for badges/highlights). Add custom spacing, border radius for cards, and shadow utilities. Configure responsive breakpoints (sm, md, lg, xl). Add custom animation classes for hover effects and transitions. Ensure all shadcn/ui components inherit theme colors."
+        },
+        {
+          "path": "frontend/src/components/ui/Card.tsx",
+          "operation": "create",
+          "description": "Create reusable Card component with subtle shadow (shadow-md), white background, rounded corners (rounded-lg), and hover animation (hover:shadow-lg hover:-translate-y-1 transition-all duration-200). Accept className prop for custom styling. Include CardHeader, CardContent, and CardFooter sub-components for layout structure. Use Tailwind classes consistent with blue & white theme."
+        },
+        {
+          "path": "frontend/src/components/ui/Button.tsx",
+          "operation": "create",
+          "description": "Create reusable Button component with variants: primary (bg-blue-600 hover:bg-blue-700 text-white), secondary (bg-gray-200 hover:bg-gray-300 text-gray-800), outline (border-blue-600 text-blue-600 hover:bg-blue-50). Include size variants (sm, md, lg). Add smooth transitions on all states. Accept loading prop to show spinner. Ensure accessibility with proper focus states and disabled styling."
+        },
+        {
+          "path": "frontend/src/components/common/SearchBar.tsx",
+          "operation": "create",
+          "description": "Create SearchBar component for navigation with input field styled with blue focus ring, search icon, and suggestions dropdown. Use debounced search to call searchProducts backend capability. Display product suggestions with thumbnails and prices. Include recent searches if available. Style with white background, subtle shadow, and rounded borders. Make responsive (full width on mobile, fixed width on desktop). Use ExternalBlob.getDirectURL() for suggestion thumbnails."
+        },
+        {
+          "path": "frontend/src/components/common/NavigationBar.tsx",
+          "operation": "create",
+          "description": "Create NavigationBar component used in BuyerLayout with logo (generated logo.dim_300x80.png), SearchBar, cart icon with badge, wishlist icon with badge, and user menu dropdown. Style as sticky header with white background, blue accents, and shadow. Make responsive with hamburger menu on mobile. Include hover effects on icons. Use useGetCart and useGetWishlist hooks for badge counts. Position as fixed/sticky at top. Use ExternalBlob.getDirectURL() for logo."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Render the generated marketplace hero banner and category images as static assets in the frontend from frontend/public/assets/generated",
+      "acceptanceCriteria": [
+        "Home page banner carousel uses the generated banner images",
+        "Category tiles use the generated category images"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/buyer/HeroBanner.tsx",
+          "operation": "create",
+          "description": "Create HeroBanner carousel component for buyer home page displaying generated hero banner image from frontend/public/assets/generated/hero-banner.dim_1400x500.png. Use blob-storage component's ExternalBlob.fromURL() to load the banner image and ExternalBlob.getDirectURL() to render it. Include carousel controls if multiple banners exist (from getBanners backend capability). Add overlay text area with white text on blue gradient overlay for promotional messaging. Make responsive (full width on all devices). Include smooth slide transitions. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/buyer/CategoryTiles.tsx",
+          "operation": "create",
+          "description": "Create CategoryTiles component displaying category grid with generated category images: category-women.dim_400x300.png, category-men.dim_400x300.png, category-kids.dim_400x300.png, category-footwear.dim_400x300.png, category-accessories.dim_400x300.png. Use blob-storage component's ExternalBlob.fromURL() to load images and ExternalBlob.getDirectURL() to render them. Each tile includes image, category name overlay, and click handler navigating to CategoryBrowse page with category filter. Style with rounded corners, hover scale animation, and subtle shadow. Make responsive grid (2 cols mobile, 3 cols tablet, 5 cols desktop). Verify the blob-storage component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Wire buyer panel pages into app routing and navigation with proper route definitions and layout integration",
+      "acceptanceCriteria": [],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route definitions for buyer panel pages under '/buyer' path group wrapped with BuyerLayout and AuthGuard. Register routes: /buyer/home (Home), /buyer/category/:categoryId (CategoryBrowse), /buyer/product/:productId (ProductDetail), /buyer/cart (Cart), /buyer/checkout (Checkout), /buyer/orders (OrderHistory), /buyer/order/:orderId (OrderTracking), /buyer/wishlist (Wishlist), /buyer/return/:orderId (ReturnRequest). Ensure BuyerLayout wraps all buyer routes to provide persistent navigation with SearchBar, cart icon, and wishlist icon."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Wire seller panel pages into app routing and navigation with proper route definitions and layout integration",
+      "acceptanceCriteria": [],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route definitions for seller panel pages under '/seller' path group wrapped with SellerLayout and AuthGuard. Register routes: /seller/registration (SellerRegistration), /seller/dashboard (SellerDashboard), /seller/products (ProductManagement), /seller/orders (OrderManagement), /seller/earnings (EarningsWithdrawals). Ensure SellerLayout wraps all seller routes to provide sidebar navigation with Dashboard, Products, Orders, and Earnings links. Include guard to redirect pending sellers to registration page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Wire admin panel pages into app routing and navigation with proper route definitions and layout integration",
+      "acceptanceCriteria": [],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route definitions for admin panel pages under '/admin' path group wrapped with AdminLayout and AuthGuard. Register routes: /admin/dashboard (AdminDashboard), /admin/sellers (SellerManagement), /admin/users (UserManagement), /admin/categories (CategoryCommission), /admin/banners (BannerManagement), /admin/orders (OrderOverview), /admin/disputes (DisputesRefunds), /admin/withdrawals (WithdrawalApprovals). Ensure AdminLayout wraps all admin routes to provide sidebar navigation with all admin sections. Include RoleGuard to restrict access to admin principal only."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Wire authentication pages and role-based routing logic with proper redirection after login",
+      "acceptanceCriteria": [],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add authentication route definitions: /auth/landing (Landing page, default route for unauthenticated users), /auth/role-selection (RoleSelection for new users without profile). Implement post-login redirect logic using useRoleRedirect hook that checks user role and profile, then redirects to appropriate panel: admin→/admin/dashboard, approved seller→/seller/dashboard, pending seller→/seller/registration, buyer→/buyer/home, no profile→/auth/role-selection. Set Landing page as default route. Ensure all protected routes are wrapped with AuthGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Wire Stripe payment success and failure routes for checkout flow completion",
+      "acceptanceCriteria": [],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/buyer/PaymentSuccess.tsx",
+          "operation": "create",
+          "description": "Create payment success page displaying order confirmation message, order ID from URL params or session storage, summary of purchased items, and link to order tracking. Use the stripe component's getStripeSessionStatus backend capability to verify payment completion if sessionId is available in URL query params. Show success icon and celebratory UI. Include 'Continue Shopping' and 'View Orders' buttons. Verify the stripe component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/buyer/PaymentFailure.tsx",
+          "operation": "create",
+          "description": "Create payment failure page displaying error message, explanation of what went wrong, and options to retry payment or return to cart. Include troubleshooting tips (check card details, sufficient balance, etc.). Show 'Try Again' button navigating back to checkout, and 'Back to Cart' button. Use error icon and clear messaging. Optionally use stripe component's getStripeSessionStatus to get failure reason if sessionId available in URL query params."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register Stripe callback routes: /payment-success (PaymentSuccess) and /payment-failure (PaymentFailure) as required by the stripe component. These routes handle redirects from Stripe checkout. Ensure they are accessible without authentication (or with minimal auth check) since user returns from external Stripe page. Extract sessionId from URL query params and pass to payment status components. Verify the stripe component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create checkout hook integrating with Stripe component for payment processing",
+      "acceptanceCriteria": [],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCheckout.ts",
+          "operation": "create",
+          "description": "Create useCreateCheckoutSession hook following the stripe component's pattern. Use React Query mutation to call createCheckoutSession backend capability with ShoppingItem[] array constructed from cart items. Parse JSON response to extract CheckoutSession with id and url fields. Validate that session.url exists and is non-empty before returning. Include error handling for missing url or failed parsing. Return mutation object with mutateAsync function. This hook is used by Checkout page to initiate Stripe payment flow. Verify the stripe component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create Stripe configuration component for admin panel to set up payment processing",
+      "acceptanceCriteria": [],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/StripeSetup.tsx",
+          "operation": "create",
+          "description": "Create StripeSetup component following the stripe component's PaymentSetup pattern. Use isStripeConfigured backend capability to check if Stripe is already configured. If not configured, display admin form with fields: Stripe secret key (password input) and allowed countries multi-select (with country codes like US, CA, GB). Call setStripeConfiguration backend capability on form submission with StripeConfiguration object. Show success message after configuration. If already configured, show 'Stripe is configured' status with option to update configuration. Include this component in AdminDashboard or as a modal triggered on admin login if not configured. Verify the stripe component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

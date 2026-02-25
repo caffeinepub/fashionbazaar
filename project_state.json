@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Multi-vendor fashion marketplace web app (Flipkart-inspired) with User, Seller, and Admin panels. Users browse/buy fashion products (Women's, Men's, Kids, Footwear, Accessories) with cart, wishlist, Stripe checkout, order tracking, and 7-day returns. Sellers register with KYC, manage products/inventory/orders, and track earnings with withdrawal requests. Admin approves sellers, sets commission per category, manages banners/categories, handles disputes and blocks users/sellers. Blue & white modern UI, mobile-responsive, React + TypeScript frontend, Motoko backend on Internet Computer, Stripe payments, Internet Identity auth.",
+  "architectural_notes": [
+    "Frontend: React + TypeScript (web app, mobile-responsive — not native Flutter/React Native)",
+    "Backend: Motoko on Internet Computer (not Node.js/MongoDB)",
+    "Auth: Internet Identity (passkeys, Google, Apple, Microsoft — no OTP or email/password)",
+    "Payments: Stripe only (no Razorpay, UPI, or COD)",
+    "Hosting: Internet Computer (decentralized)"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Wide hero banner for a fashion marketplace homepage — vibrant lifestyle fashion photography style with blue gradient overlay, models in stylish outfits, bold text area on left (hero-banner.dim_1400x500.png)\n- Category tile illustration for Women's Fashion — elegant feminine fashion flat-lay with dresses and accessories on white background (category-women.dim_400x300.png)\n- Category tile illustration for Men's Fashion — clean masculine fashion items including shirts and trousers on white background (category-men.dim_400x300.png)\n- Category tile illustration for Kids Wear — colorful playful children's clothing items on white background (category-kids.dim_400x300.png)\n- Category tile illustration for Footwear — stylish shoe collection arranged on white background (category-footwear.dim_400x300.png)\n- Category tile illustration for Bags & Accessories — handbags, belts, and accessories arranged on white background (category-accessories.dim_400x300.png)\n- FashionBazaar logo mark — modern minimal wordmark with a stylized shopping bag icon in deep blue and white (logo.dim_300x80.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-the-seller-frontend-panel-with-the-following-pages-seller-registration-kyc-form-pending-approval-state-seller-dashboard-summary-cards-total-sales-commission-paid-pending-orders-current-balance-product-management-table-with-add-edit-delete-image-upload-size-chart-input-stock-levels-order-management-list-with-status-update-earnings-withdrawals-earnings-breakdown-submit-withdrawal-request-withdrawal-history",
+      "title": "Build the Seller frontend panel with the following pages: Seller Registration & KYC form (pending approval state), Seller Dashboard (summary cards: total sales, commission paid, pending orders, current balance), Product Management (table with add/edit/delete, image upload, size chart input, stock levels), Order Management (list with status update), Earnings & Withdrawals (earnings breakdown, submit withdrawal request, withdrawal history).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-admin-frontend-panel-with-the-following-pages-admin-dashboard-platform-wide-stats-total-orders-total-revenue-total-commission-earned-active-sellers-active-buyers-seller-management-list-with-approve-reject-block-actions-kyc-document-view-user-management-list-with-block-unblock-category-commission-management-crud-categories-set-commission-per-category-banner-management-upload-delete-promotional-banners-order-overview-all-orders-with-filter-by-status-seller-disputes-refunds-list-of-disputes-approve-reject-refund-withdrawal-approvals-list-of-pending-withdrawals-approve-reject",
+      "title": "Build the Admin frontend panel with the following pages: Admin Dashboard (platform-wide stats: total orders, total revenue, total commission earned, active sellers, active buyers), Seller Management (list with approve/reject/block actions, KYC document view), User Management (list with block/unblock), Category & Commission Management (CRUD categories, set commission % per category), Banner Management (upload/delete promotional banners), Order Overview (all orders with filter by status/seller), Disputes & Refunds (list of disputes, approve/reject refund), Withdrawal Approvals (list of pending withdrawals, approve/reject).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-login-logout-flow-in-the-frontend-after-login-detect-the-user-s-role-buyer-seller-admin-and-redirect-to-the-appropriate-panel-show-a-role-selection-screen-for-new-users-register-as-buyer-or-register-as-seller-gate-all-panel-pages-behind-authentication",
+      "title": "Implement Internet Identity login/logout flow in the frontend. After login, detect the user's role (buyer, seller, admin) and redirect to the appropriate panel. Show a role-selection screen for new users (register as buyer or register as seller). Gate all panel pages behind authentication.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-blue-white-modern-ui-theme-throughout-the-app-inspired-by-flipkart-use-a-deep-blue-primary-color-with-white-backgrounds-clean-card-layouts-smooth-hover-transition-animations-clear-typography-hierarchy-and-mobile-responsive-grid-layouts-include-a-persistent-top-navigation-bar-with-search-cart-icon-wishlist-icon-and-user-menu",
+      "title": "Apply a blue & white modern UI theme throughout the app, inspired by Flipkart. Use a deep blue primary color with white backgrounds, clean card layouts, smooth hover/transition animations, clear typography hierarchy, and mobile-responsive grid layouts. Include a persistent top navigation bar with search, cart icon, wishlist icon, and user menu.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User panel: Internet Identity login, browse fashion categories, search with filters (price, rating, brand), product details with images/reviews/ratings, size selection (S/M/L/XL), cart & wishlist, Stripe checkout, order tracking & history, 7-day return request",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Seller panel: registration & KYC submission, dashboard with earnings & commission tracking, add/edit/delete products with size charts, inventory & order management, withdrawal request system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Admin panel: approve/reject sellers, set commission % per category, manage categories & banners, view all orders, handle disputes/refunds, block users or sellers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Monetization: commission per order (10-20% by category), optional seller subscription plans, featured product promotion/banner ads",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement a Motoko backend actor with full data models and logic for: users (with roles: buyer, seller, admin), products (with category, sizes, images, price, stock, seller reference, featured flag), orders (with line items, status, commission tracking), cart, wishlist, reviews/ratings, seller KYC submissions, seller withdrawal requests, categories, banners, and dispute/refund records. Store all data in stable variables for persistence.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement backend functions for Internet Identity-based authentication and role management: register as buyer or seller (with KYC fields for sellers), retrieve current user profile, and update roles. Admin role is assigned by principal ID configuration.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement backend functions for seller operations: addProduct, editProduct, deleteProduct (own products only), updateInventory, listSellerOrders, markOrderShipped, getSellerEarnings (total sales minus commission), submitWithdrawalRequest, listWithdrawalRequests.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement backend functions for admin operations: approveSeller, rejectSeller, blockUser, blockSeller, setCategoryCommission (per category, 10–20%), manageCategories (add/edit/delete), manageBanners (add/edit/delete), getAllOrders, approveWithdrawal, rejectWithdrawal, handleDispute, approveRefund.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement backend functions for buyer operations: searchProducts (with filters: category, price range, rating, brand), getProductDetails, addToCart, removeFromCart, getCart, addToWishlist, removeFromWishlist, getWishlist, placeOrder (creates order record with Stripe payment intent reference), cancelOrder, requestReturn (within 7 days of delivery), submitReview (rating + text, after delivery).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Build the User (Buyer) frontend panel with the following pages: Home (featured products, category banners, promotional banners), Category Browse (grid of products with sidebar filters for price, rating, brand, size), Product Detail (image gallery, description, size selector, seller info, add to cart/wishlist, reviews & ratings section), Cart, Checkout (with Stripe integration), Order History, Order Tracking detail page, Wishlist, and Return Request flow.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Render the generated marketplace hero banner and category images as static assets in the frontend from frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "FashionBazaar",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

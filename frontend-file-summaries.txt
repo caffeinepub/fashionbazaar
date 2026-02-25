@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main app entry point with TanStack Router setup, defining all route trees for buyer, seller, and admin panels with their respective layout wrappers and page components.",
+  "frontend/src/pages/buyer/CategoryBrowse.tsx": "Category browse page with price/size filters and product grid; uses `strict: false` on `useParams` to avoid route ID mismatch with nested layout routes.",
+  "frontend/src/pages/buyer/ProductDetail.tsx": "Product detail page with image gallery, size selector, add-to-cart/wishlist actions; uses `strict: false` on `useParams` and `window.history.back()` for navigation.",
+  "frontend/src/pages/buyer/OrderTracking.tsx": "Order tracking page showing a visual step indicator for order status; uses `strict: false` on `useParams` to correctly extract `orderId` from nested layout routes.",
+  "frontend/src/pages/buyer/Home.tsx": "Buyer home page with hero banner, category tiles, featured products, and all products grid; uses parameterized `/buyer/category/$categoryId` route with `params={{ categoryId: 'all' }}` instead of the invalid `/buyer/category/all` path.",
+  "frontend/src/components/layout/BuyerLayout.tsx": "Buyer panel layout with sticky navigation, search bar, cart/wishlist badges, user menu, category nav, and footer; uses parameterized category routes instead of hardcoded `/buyer/category/all`.",
+  "frontend/src/components/admin/StripeSetup.tsx": "Admin component for configuring Stripe payments with a dialog form for secret key and allowed countries; shows a configure/update button that opens the setup modal.",
+  "frontend/src/pages/admin/AdminDashboard.tsx": "Admin dashboard with platform stats (orders, revenue, commission, buyers, sellers), Stripe configuration alert, and recent orders table.",
+  "frontend/src/pages/admin/CategoryCommission.tsx": "Admin page for managing product categories and setting commission rates per category (0–30%), with a save button and visual summary cards.",
+  "frontend/src/pages/admin/BannerManagement.tsx": "Admin page for managing home page promotional banners with image upload via ExternalBlob, link URL input, preview thumbnails, and delete functionality.",
+  "frontend/src/pages/admin/OrderOverview.tsx": "Admin order overview page with status filtering, summary cards for total orders/revenue/commission, a full orders table, and CSV export functionality.",
+  "frontend/src/pages/admin/DisputesRefunds.tsx": "Admin disputes and refunds page showing return-requested/refunded orders with approve refund and reject actions, plus an order detail dialog.",
+  "frontend/src/pages/admin/WithdrawalApprovals.tsx": "Admin withdrawal approvals page listing seller withdrawal requests with pending total alert, approve/reject actions with confirmation dialogs, and status filtering.",
+  "frontend/src/index.css": "Global stylesheet with OKLCH color tokens for the FashionBazaar blue & white theme, custom component classes for product cards, status badges, and sidebar nav items; fixes the `sidebar-nav-item-inactive` rule by replacing unsupported Tailwind opacity modifiers on CSS-variable colors (`/70`, `/50`) with plain CSS `oklch()` alpha values."
+}
